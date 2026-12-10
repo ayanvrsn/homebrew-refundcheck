@@ -1,9 +1,9 @@
 class Refundcheck < Formula
   desc "Check Zcash refund privacy before deposit and audit recorded refunds"
   homepage "https://github.com/ayanvrsn/refundcheck"
-  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.3"
-  version "1.1.3"
-  sha256 "2655917c9260342b65c79ab417858fdfd80d4c98ac85565472a99886ff00d376"
+  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.4"
+  version "1.1.4"
+  sha256 "1fbb09cacdd15feea9213e8f7ffda6ea38e1e033c5370e17eededcb0c4055b28"
 
   depends_on "node@22"
   depends_on "python@3.12"
@@ -25,6 +25,8 @@ class Refundcheck < Formula
     %w[preflight audit demo].each do |command|
       assert_match "refundcheck #{command}", shell_output("#{bin}/refundcheck #{command} --help")
     end
+    assert_match "--inbound-txid", shell_output("#{bin}/refundcheck audit --help")
+    assert_match "Укажите TXID депозита", shell_output("#{bin}/refundcheck audit --provider maya-mainnet 2>&1", 2)
     assert_match "Выберите источник котировки.", shell_output("#{bin}/refundcheck preflight 2>&1", 2)
     assert_match "TRANSPARENT_ADDRESS",
                  shell_output("#{bin}/refundcheck preflight --quote #{libexec}/examples/new-unfunded-quote.json " \
