@@ -1,9 +1,9 @@
 class Refundcheck < Formula
   desc "Check Zcash refund privacy before deposit and audit recorded refunds"
   homepage "https://github.com/ayanvrsn/refundcheck"
-  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.1"
-  version "1.1.1"
-  sha256 "39f738d8db406d6966afc901c39445996488cd109534fd024fee95575e9d541b"
+  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.2"
+  version "1.1.2"
+  sha256 "82e47307528f50a184a8f0c1bb2d0d65147463cf7eda8df2620a148ed7a5e1ef"
 
   depends_on "node@22"
   depends_on "python@3.12"
