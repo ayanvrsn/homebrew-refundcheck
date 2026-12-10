@@ -1,9 +1,9 @@
 class Refundcheck < Formula
   desc "Check Zcash refund privacy before deposit and audit recorded refunds"
   homepage "https://github.com/ayanvrsn/refundcheck"
-  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.2"
-  version "1.1.2"
-  sha256 "82e47307528f50a184a8f0c1bb2d0d65147463cf7eda8df2620a148ed7a5e1ef"
+  url "https://codeload.github.com/ayanvrsn/refundcheck/tar.gz/refs/tags/v1.1.3"
+  version "1.1.3"
+  sha256 "2655917c9260342b65c79ab417858fdfd80d4c98ac85565472a99886ff00d376"
 
   depends_on "node@22"
   depends_on "python@3.12"
@@ -25,6 +25,10 @@ class Refundcheck < Formula
     %w[preflight audit demo].each do |command|
       assert_match "refundcheck #{command}", shell_output("#{bin}/refundcheck #{command} --help")
     end
+    assert_match "Выберите источник котировки.", shell_output("#{bin}/refundcheck preflight 2>&1", 2)
+    assert_match "TRANSPARENT_ADDRESS",
+                 shell_output("#{bin}/refundcheck preflight --quote #{libexec}/examples/new-unfunded-quote.json " \
+                              "--require shielded --json", 1)
     assert_match "REFUNDCHECK_OFFLINE=1",
                  shell_output("#{bin}/refundcheck audit --promise #{libexec}/examples/tidepool-promise.json 2>&1", 2)
     assert_match "PROMISE_WARNING_CONFIRMED", shell_output("#{bin}/refundcheck demo --preset refund-replay --json")
